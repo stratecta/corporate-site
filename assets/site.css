@@ -146,6 +146,9 @@ summary{cursor:pointer;font-weight:700;color:var(--green);list-style:none;displa
 summary::-webkit-details-marker{display:none}
 summary:before{content:"＋ ";}
 details[open] summary:before{content:"－ "}
+.ceo-toggle{margin-top:18px;padding:0;border:0;background:none;font:inherit;font-weight:700;color:var(--green);cursor:pointer}
+.ceo-toggle:before{content:"＋ "}
+.ceo-toggle[aria-expanded="true"]:before{content:"－ "}
 .sign{text-align:right;margin-top:24px}
 .sign b{font-size:20px;color:var(--navy);display:block;letter-spacing:.1em}
 
@@ -303,7 +306,7 @@ table.fee tr:nth-child(even) td{background:var(--bg2)}
   .sgrid p{grid-column:1/-1;font-size:13.5px;margin-top:4px}
   /* ceo */
   .ceo .lead-q{font-size:20px}
-  .ceo .p1{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .ceo.has-more .p1{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   .ceo.open .p1{display:block}
   /* video section */
   .vid .wrap{gap:28px}

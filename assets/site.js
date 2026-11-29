@@ -55,9 +55,17 @@
     });
   }
 
-  // CEO message: release the clamp when "read more" opens (mobile)
-  var ceoD = document.querySelector('.ceo details');
-  if (ceoD) ceoD.addEventListener('toggle', function(){ document.querySelector('.ceo').classList.toggle('open', ceoD.open); });
+  // 代表メッセージ：続きは閉じておき、ボタンは文章の最後に置く（開くとスマホの4行の省略も外す）
+  var ceo = document.querySelector('.ceo'), ceoMore = document.getElementById('ceo-more'), ceoBtn = document.querySelector('.ceo-toggle');
+  if (ceo && ceoMore && ceoBtn) {
+    ceo.classList.add('has-more'); ceoMore.hidden = true; ceoBtn.hidden = false;
+    ceoBtn.addEventListener('click', function(){
+      var open = ceoMore.hidden;
+      ceoMore.hidden = !open; ceo.classList.toggle('open', open);
+      ceoBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      ceoBtn.textContent = open ? '閉じる / Close' : '続きを読む / Read more';
+    });
+  }
   // services: fold bullets on mobile
   if (window.matchMedia('(max-width:600px)').matches) document.querySelectorAll('.sp-more').forEach(function(d){ d.open = false; });
 
