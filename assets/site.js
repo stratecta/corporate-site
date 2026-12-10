@@ -9,6 +9,8 @@
     var m = document.querySelector('meta[name="ga-id"]');
     var id = m && m.content.trim();
     if (!id || !/^G-[A-Z0-9]+$/.test(id)) return;          // empty or invalid: send nothing
+    // 本物のサイトの住所で開かれたときだけ計測する（手元の確認・検査の閲覧を数えない）
+    if (location.hostname !== 'stratecta-inc.com') return;
     // 当社の端末を計測から外す：?ga=off を一度開くとその端末では送らない（?ga=on で戻す）
     try {
       var q = location.search;
