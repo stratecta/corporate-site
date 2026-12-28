@@ -10,14 +10,14 @@
   var NAVY = [31, 56, 100], GREEN = [31, 107, 71], GRAY = [142, 152, 168];
   // 悩みの言葉（スマホは数を減らす）：文、左、高さ、大きさ、色、出る時刻
   var WORDS_SP = [
-    ['何から始めれば。', 14, .125, 31, [74, 91, 124], -.2], ['資金、足りるかな。', 138, .225, 22, [154, 165, 182], .45],
-    ['人が足りない。', 40, .465, 38, NAVY, 1], ['数字が見えない。', 100, .72, 28, [92, 107, 133], 1.5],
-    ['AI、使えるのかな。', 16, .31, 21, [131, 144, 164], 2], ['後継ぎがいない。', 18, .83, 23, [154, 165, 182], 2.45]];
+    ['何から始めれば。', 14, .125, 26, [74, 91, 124], -.2], ['資金、足りるかな。', 138, .225, 18, [154, 165, 182], .45],
+    ['人が足りない。', 40, .465, 32, NAVY, 1], ['数字が見えない。', 100, .72, 24, [92, 107, 133], 1.5],
+    ['AI、使えるのかな。', 16, .31, 18, [131, 144, 164], 2], ['後継ぎがいない。', 18, .83, 19, [154, 165, 182], 2.45]];
   var WORDS_PC = [
-    ['何から始めれば。', 36, .175, 57, [74, 91, 124], -.2], ['後継ぎがいない。', 770, .285, 37, [154, 165, 182], .35],
-    ['人が足りない。', 232, .5, 86, NAVY, .8], ['数字が見えない。', 36, .78, 58, [92, 107, 133], 1.2],
-    ['資金、足りるかな。', 96, .325, 37, [131, 144, 164], 1.55], ['AI、使えるのかな。', 620, .15, 44, [111, 125, 148], 1.9],
-    ['いつも同じ作業。', 762, .72, 35, [154, 165, 182], 2.25], ['相談相手がいない。', 610, .855, 45, [120, 134, 156], 2.55]];
+    ['何から始めれば。', 36, .175, 39, [74, 91, 124], -.2], ['後継ぎがいない。', 770, .285, 25, [154, 165, 182], .35],
+    ['人が足りない。', 232, .5, 58, NAVY, .8], ['数字が見えない。', 36, .78, 39, [92, 107, 133], 1.2],
+    ['資金、足りるかな。', 96, .325, 25, [131, 144, 164], 1.55], ['AI、使えるのかな。', 620, .15, 30, [111, 125, 148], 1.9],
+    ['いつも同じ作業。', 762, .72, 24, [154, 165, 182], 2.25], ['相談相手がいない。', 610, .855, 31, [120, 134, 156], 2.55]];
   var CASES = [0, 2, 3], TAGS = ['起業', 'AI導入', '経営'];              // 例にする悩みと、右上の札
   var TODO = ['計画', '資金', '届出', '集客', '仕入れ', '採用'];           // 例1：先頭の3つに番号がつく
   var JOBS = [['日程調整', 1], ['商談', 0], ['議事録', 1], ['接客', 0], ['集計', 1], ['判断', 0], ['返信の下書き', 1]]; // 例2：1＝AIに任せる
@@ -75,7 +75,7 @@
     var sp = window.innerWidth <= 900, w = box.clientWidth, H = box.clientHeight;
     var kx = sp ? w / 350 : w / 1080, k = sp ? Math.min(kx, H / 560) : Math.min(1, kx, H / 700), area = H - (sp ? 100 : 120);
     var Q = (sp ? WORDS_SP : WORDS_PC).map(function (q) { return [q[0], q[1] * kx, q[2], q[3] * k, q[4], q[5]]; });
-    var cs = (sp ? 30 : 43) * k, cy = sp ? Math.min(42, H * .06) : 66 * k, vy = cy + cs * 1.12 + (sp ? 24 : 32) * k, vh = H - (sp ? 128 : 106 + 66 * k) - vy;
+    var cs = (sp ? 25 : 32) * k, cy = sp ? Math.min(42, H * .06) : 66 * k, vy = cy + cs * 1.12 + (sp ? 24 : 32) * k, vh = H - (sp ? 128 : 106 + 66 * k) - vy;
 
     stage = document.createElement('div'); stage.className = 'th-stage'; stage.setAttribute('aria-hidden', 'true');
     var words = Q.map(function (q, i) {
@@ -84,7 +84,7 @@
       stage.appendChild(e); return e;
     });
     var tags = TAGS.map(function (x) {
-      var e = document.createElement('div'), f = (sp ? 16 : 24) * k; e.className = 'th-tag'; e.textContent = x;
+      var e = document.createElement('div'), f = (sp ? 15 : 18) * k; e.className = 'th-tag'; e.textContent = x;
       e.style.fontSize = f + 'px'; e.style.padding = f * .42 + 'px ' + f * .8 + 'px'; e.style.top = cy + cs * .56 - f * .98 + 'px';
       stage.appendChild(e); return e;
     });
@@ -99,28 +99,28 @@
       var q = Q[i], n = q[0].length - .45, rx = q[3] * (n * .5 + (sp ? .42 : .6)), ry = q[3] * (sp ? 1.02 : .94), cx = q[1] + q[3] * n * .5, c0 = area * q[2] - vy;
       function R(a, b) { return (cx + a * rx).toFixed(1) + ' ' + (c0 + b * ry).toFixed(1) + ' '; }
       g += '<path class="ring" d="M' + R(-.98, .12) + 'C' + R(-1.02, -.6) + R(-.5, -1) + R(.05, -1) + 'C' + R(.62, -1) + R(1.02, -.55) + R(1, .02) + 'C' + R(.98, .6) + R(.45, 1) + R(-.08, .98) + 'C' + R(-.6, .96) + R(-1, .6) + R(-.97, -.1) +
-        '" fill="none" stroke="#1F6B47" stroke-width="' + (sp ? 6 : 9) * Math.max(k, .8) + '" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>';
+        '" fill="none" stroke="#1F6B47" stroke-width="' + (sp ? 4 : 5) * Math.max(k, .8) + '" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>';
     });
     // 例1：ばらばらのやることが、順番に並ぶ
     var Z = sp ? [[.72, .42], [.24, .16], [.3, .68], [.76, .12], [.72, .86], [.14, .42]] : [[.62, .3], [.13, .2], [.4, .76], [.88, .16], [.84, .8], [.1, .8]];
-    var bf = Math.min((sp ? 54 : 100) * k, vh * (sp ? .19 : .3)), sf = (sp ? 27 : 42) * k, cr = (sp ? 19 : 30) * k, ln = vh * (sp ? .7 : .68);
+    var bf = Math.min((sp ? 42 : 64) * k, vh * (sp ? .19 : .3)), sf = (sp ? 22 : 28) * k, cr = (sp ? 16 : 20) * k, ln = vh * (sp ? .7 : .68);
     function goal(i) {
-      if (i < 3) return sp ? [78 * k + bf, vh * (.1 + i * .22)] : [w * (i * 2 + 1) / 6 + cr * .9, vh * .32];
+      if (i < 3) return sp ? [50 * k + bf, vh * (.1 + i * .22)] : [w * (i * 2 + 1) / 6 + cr * .9, vh * .32];
       return [w * ((i - 3) * 2 + 1) / 6 + (sp ? 0 : cr * .9), vh * (sp ? .92 : .9)];
     }
-    g += '<g class="s1"><g class="rest">' + line(0, w, ln, '#DDE2EA', 3) + txt('', 0, ln + (sp ? 26 : 42) * k, (sp ? 17 : 24) * k, 'そのあと', '#6B7484') + '</g>';
+    g += '<g class="s1"><g class="rest">' + line(0, w, ln, '#DDE2EA', 3) + txt('', 0, ln + (sp ? 26 : 42) * k, (sp ? 16 : 18) * k, 'そのあと', '#6B7484') + '</g>';
     [0, 1, 2].forEach(function (i) {
       var q = goal(i), x = sp ? cr : q[0] - bf - cr * 1.25;
       g += '<g class="num"><circle cx="' + x + '" cy="' + q[1] + '" r="' + cr + '" fill="#1F6B47"/>' + txt('', x, q[1], cr * 1.15, i + 1, '#fff', 2) + '</g>';
     });
     g += TODO.map(function (s, i) { return txt('todo', 0, 0, i < 3 ? bf : sf, s, i < 3 ? '#1F3864' : '#8390A4', 2); }).join('') + '</g>';
     // 例2：日々の仕事を、人とAIで分ける
-    var c2 = w * (sp ? .47 : .5), hf = (sp ? 18 : 26) * k, ly = hf * 1.7, rh = (vh - ly) / 7, jf = Math.min(rh * .72, (sp ? 26 : 40) * k);
-    g += '<g class="s2">' + txt('', 0, hf, hf, '人がやる', '#6B7484') + txt('', c2, hf, hf, 'AIに任せる', '#1F6B47') + line(0, c2 - (sp ? 16 : 60), ly, '#1F3864', 4) + line(c2, w, ly, '#1F6B47', 4) +
+    var c2 = w * (sp ? .47 : .5), hf = (sp ? 16 : 20) * k, ly = hf * 1.7, rh = (vh - ly) / 7, jf = Math.min(rh * .72, (sp ? 21 : 27) * k);
+    g += '<g class="s2">' + txt('', 0, hf, hf, '人がやる', '#6B7484') + txt('', c2, hf, hf, 'AIに任せる', '#1F6B47') + line(0, c2 - (sp ? 16 : 60), ly, '#1F3864', 3) + line(c2, w, ly, '#1F6B47', 3) +
       JOBS.map(function (j, i) { return txt('job', 0, ly + rh * (i + .58), jf, j[0], '#1F3864'); }).join('') + '</g>';
     // 例3：ばらばらの数字が月ごとの数にまとまり、その下から棒が伸びる
-    var bw = sp ? w * .155 : 124 * kx, step = (w - bw) / 4, mf = (sp ? 19 : 26) * k, base = vh - mf * 1.7, df = (sp ? 31 : 52) * k;
-    var top = Math.max.apply(null, VALUES), bars = VALUES.map(function (v) { return v / top * (base - df * 1.35); }), dig = [], seed = 11;
+    var bw = sp ? w * .115 : 84 * kx, ox = w * (sp ? .04 : .09), step = (w - ox * 2 - bw) / 4, mf = (sp ? 16 : 18) * k, full = vh - mf * 1.7, df = (sp ? 25 : 34) * k;
+    var base = full - (full - df * 1.35) * .15, top = Math.max.apply(null, VALUES), bars = VALUES.map(function (v) { return v / top * (full - df * 1.35) * .7; }), dig = [], seed = 11;
     function rnd() { seed = seed * 16807 % 2147483647; return seed / 2147483647; }
     VALUES.forEach(function (v, i) {
       String(v).split('').forEach(function (d, q) {
@@ -129,7 +129,7 @@
     });
     g += '<g class="s3">' + VALUES.map(function (v, i) {
       var c = i === 4 ? '#1F6B47' : '#C6D0DF';
-      return '<rect class="bar" x="' + i * step + '" y="' + base + '" width="' + bw + '" height="0" rx="6" fill="' + c + '"/>' + txt('month', i * step + bw / 2, vh - 2, mf, MONTHS[i], i === 4 ? '#1F6B47' : '#6B7484', 1);
+      return '<rect class="bar" x="' + (ox + i * step) + '" y="' + base + '" width="' + bw + '" height="0" rx="6" fill="' + c + '"/>' + txt('month', ox + i * step + bw / 2, base + mf * 1.6, mf, MONTHS[i], i === 4 ? '#1F6B47' : '#6B7484', 1);
     }).join('') + dig.map(function (d) { return txt('dig', 0, 0, df, d.d, '#8E98A8', 2); }).join('') + '</g>';
 
     var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -180,7 +180,7 @@
       var grow = VALUES.map(function (v, i) { return bars[i] * inout(part(x, 2.15 + i * .08, .7)); });
       digit.forEach(function (e, j) {
         var d = dig[j], v = inout(part(x, 1.3 + d.i * .05 + d.q * .04, .65));
-        mv(e, 'translate(' + mix(d.x, d.i * step + bw / 2 + (d.q - 1) * df * .6, v) + 'px,' + mix(d.y, base - df * .62 - grow[d.i], v) + 'px) rotate(' + d.r * (1 - v) + 'deg) scale(' + mix(d.s, 1, v) + ')');
+        mv(e, 'translate(' + mix(d.x, ox + d.i * step + bw / 2 + (d.q - 1) * df * .6, v) + 'px,' + mix(d.y, base - df * .62 - grow[d.i], v) + 'px) rotate(' + d.r * (1 - v) + 'deg) scale(' + mix(d.s, 1, v) + ')');
         e.setAttribute('fill', rgb(GRAY, d.i === 4 ? GREEN : NAVY, v));
       });
       bar.forEach(function (e, i) { e.setAttribute('y', base - grow[i]); e.setAttribute('height', grow[i]); });
@@ -220,7 +220,7 @@
   window.addEventListener('resize', onResize);
   if (document.fonts && document.fonts.load) {
     var chars = WORDS_PC.map(function (q) { return q[0]; }).join('') + TODO.join('') + JOBS.join('') + h1.textContent + '0123456789';
-    document.fonts.load('900 40px "Noto Sans JP"', chars).then(begin, begin);
+    document.fonts.load('700 40px "Noto Sans JP"', chars).then(begin, begin);
     setTimeout(begin, 1500);
   } else begin();
 })();

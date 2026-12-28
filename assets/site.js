@@ -68,6 +68,15 @@
       ceoBtn.textContent = open ? '閉じる / Close' : '続きを読む / Read more';
     });
   }
+  // 現在の主な活動：横にスクロールする幅のときだけ、キーボードで選んで左右キーで動かせるようにする
+  var pg = document.querySelector('.pgrid');
+  if (pg) {
+    var pgKey = function(){
+      if (pg.scrollWidth > pg.clientWidth + 1) { pg.tabIndex = 0; pg.setAttribute('role', 'region'); pg.setAttribute('aria-label', '現在の主な活動'); }
+      else { pg.removeAttribute('tabindex'); pg.removeAttribute('role'); pg.removeAttribute('aria-label'); }
+    };
+    pgKey(); window.addEventListener('resize', pgKey);
+  }
   // services: fold bullets on mobile
   if (window.matchMedia('(max-width:600px)').matches) document.querySelectorAll('.sp-more').forEach(function(d){ d.open = false; });
 
@@ -178,7 +187,9 @@
   var vids = document.querySelectorAll('video[data-src]');
   // keep the poster visible behind each video so nothing flashes while it loads (Safari)
   vids.forEach(function(v){ var po = v.getAttribute('poster'), box = v.parentElement; if (po && box && !box.classList.contains('scr')) box.style.backgroundImage = 'url("' + po + '")'; });
-  function load(v){ if(!v.src){ v.src = v.dataset.src; v.load(); } }
+  // 携帯の幅では、小さく書き出した動画（data-src-sp）があればそちらを使う
+  var narrow = window.matchMedia('(max-width:600px)').matches;
+  function load(v){ if(!v.src){ v.src = (narrow && v.dataset.srcSp) || v.dataset.src; v.load(); } }
   if (reduce) { return; } // keep posters only
   if ('IntersectionObserver' in window) {
     var vio = new IntersectionObserver(function(es){
@@ -191,7 +202,9 @@
         } else { v.pause(); }
       });
     }, {rootMargin:'200px 0px', threshold:.2});
-    vids.forEach(function(v){ vio.observe(v); });
+    // 文字と最初の画像を先に出し、動画の読み込みはページが表示されてから始める
+    var watch = function(){ vids.forEach(function(v){ vio.observe(v); }); };
+    if (document.readyState === 'complete') watch(); else window.addEventListener('load', watch);
   }
   if (!touch) {
     document.querySelectorAll('video[data-hover]').forEach(function(v){

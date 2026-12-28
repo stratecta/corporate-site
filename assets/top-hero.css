@@ -2,9 +2,9 @@
 .tophero{position:relative;overflow:hidden;background:#fff;padding:0;height:calc(100vh - 71px);height:calc(100svh - 71px);min-height:480px}
 .th-in{position:relative;height:100%;width:min(1080px,calc(100% - 80px));margin:0 auto}
 .th-fin{position:absolute;left:0;right:0;top:0;bottom:120px;display:flex;flex-direction:column;justify-content:center}
-.tophero .eyebrow{font-size:16px;line-height:1.6}
-.tophero h1{margin:20px 0 26px;font-size:min(84px,7.6vw,11.4vh);line-height:1.24;font-weight:900;letter-spacing:0;color:#1F3864}
-.th-sub{margin:0;font-size:26px;line-height:1.5;font-weight:700;color:#1F6B47}
+.tophero .eyebrow{font-size:14px;line-height:1.6}
+.tophero h1{margin:16px 0 22px;font-size:min(56px,5vw,8.4vh);line-height:1.32;font-weight:700;letter-spacing:0;color:#1F3864}
+.th-sub{margin:0;font-size:20px;line-height:1.5;font-weight:700;color:#1F6B47}
 .th-lead{margin:14px 0 0;font-size:16px;color:#595959}
 .th-sp{display:none}
 .tophero .cta{position:absolute;left:0;right:0;bottom:52px;margin:0;z-index:2}
@@ -15,27 +15,27 @@
 .tophero.th-play .th-fin{opacity:0}
 /* 動く部分（JSが作り、終わると消す） */
 .th-stage{position:absolute;inset:0;pointer-events:none;font-family:"Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif}
-.th-word{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;font-weight:900;line-height:1.12;opacity:0;will-change:transform,opacity}
+.th-word{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;font-weight:700;line-height:1.12;opacity:0;will-change:transform,opacity}
 .th-word i{position:absolute;left:100%;top:0;margin-left:.02em;font-style:normal;opacity:0}
 .th-tag{position:absolute;right:0;border:2px solid #1F6B47;border-radius:99px;color:#1F6B47;font-weight:700;line-height:1;white-space:nowrap;opacity:0}
 /* スキップ（動いている間だけ出る） */
-.th-skip{position:absolute;right:0;bottom:54px;z-index:3;min-width:44px;min-height:44px;padding:0 12px;border:0;border-radius:4px;background:#fff;color:#595959;font:inherit;font-size:13px;line-height:1;cursor:pointer}
+.th-skip{position:absolute;right:0;bottom:54px;z-index:3;min-width:44px;min-height:44px;padding:0 12px;border:0;border-radius:4px;background:#fff;color:#595959;font:inherit;font-size:14px;line-height:1;cursor:pointer}
 .th-skip:after{content:"";display:inline-block;width:6px;height:6px;margin-left:7px;border:solid;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);vertical-align:1px}
 .th-skip:hover{color:#1F3864;text-decoration:underline}
 .th-skip:focus-visible{outline:2px solid #1F6B47;outline-offset:0}
 .tophero h1:focus{outline:none}
 .th-vis{position:absolute;left:0;overflow:visible}
-.th-vis text{font-weight:900}
+.th-vis text{font-weight:700}
 @media (max-width:900px){
   .th-in{width:calc(100% - 40px)}
   .th-fin{bottom:100px}
   .th-sp{display:inline}
-  .tophero .eyebrow{font-size:13px}
-  .tophero h1{margin:16px 0 20px;font-size:min(11vw,7.6vh)}
-  .th-sub{font-size:clamp(15px,4.7vw,24px)}
-  .th-lead{font-size:13px}
+  .tophero .eyebrow{letter-spacing:.04em}
+  .tophero h1{margin:16px 0 20px;font-size:clamp(26px,min(8.2vw,5.6vh),44px)}
+  .th-sub{font-size:clamp(16px,4.2vw,20px)}
+  .th-lead{font-size:14px}
   .tophero .cta{bottom:26px}
   .th-skip{bottom:84px;right:-8px}
 }
 @media (max-width:600px){.tophero{height:calc(100vh - 61px);height:calc(100svh - 61px)}}
-@media (max-width:360px){.tophero .eyebrow{font-size:12px;letter-spacing:.04em}.th-lead{font-size:11.5px}}
+@media (max-width:360px){.tophero .eyebrow{letter-spacing:0}}
