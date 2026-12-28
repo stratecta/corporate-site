@@ -1,6 +1,6 @@
 # 株式会社STRATECTA（STRATECTA Inc.・ストラテクタ）
 
-> 大阪とバンコクを拠点とするクロスボーダーコンサルティング会社。中小企業の経営相談、日本企業のタイ進出・現地運営、タイ発の製品・サービスの日本導入を支援し、AI導入・AI動画制作、事業承継・M&A支援、サロン向け美容商材の卸「BACKBAR」も展開している。
+> 大阪とバンコクを拠点とするコンサルティング会社。起業・中小企業の経営相談から、AIの導入による業務改善・効率化までを支援し、日本企業のタイ進出・現地運営、タイ発の製品・サービスの日本導入、AI動画制作、事業承継・M&A支援、サロン向け美容商材の卸「BACKBAR」も展開している。
 
 - 所在地：〒530-0001 大阪府大阪市北区梅田1-2-2 大阪駅前第2ビル12-12（タイ・バンコクでも活動）
 - 代表者：代表取締役 CEO 村上 大輔（Daisuke Murakami）
@@ -22,4 +22,4 @@
 
 ## English
 
-STRATECTA Inc. is a cross-border consulting firm based in Osaka, Japan and Bangkok, Thailand. It supports management consulting for small and mid-sized businesses, Thailand market entry and local operations for Japanese companies, and bringing Thai products and services to Japan, and also offers AI adoption and AI video production, SME succession and M&A advisory, and BACKBAR, a wholesale supplier of beauty products for salons.
+STRATECTA Inc. is a consulting firm based in Osaka, Japan and Bangkok, Thailand. It supports people starting a business and small and mid-sized companies, from management consulting to AI adoption. It also supports Thailand market entry and local operations for Japanese companies, and bringing Thai products and services to Japan, and offers AI video production, SME succession and M&A advisory, and BACKBAR, a wholesale supplier of beauty products for salons.
