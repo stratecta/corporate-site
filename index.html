@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=20261229a">
+<link rel="stylesheet" href="assets/top-hero.css?v=20261229b">
 </head>
 <body>
 
@@ -44,22 +45,19 @@
 </div></header>
 
 <main>
-<!-- HERO -->
-<section class="hero" id="top">
-  <div class="hero-media">
-    <video data-src="assets/video/hero.mp4" poster="assets/img/hero-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+<!-- HERO：最初の画面。動きは assets/top-hero.js、見た目は assets/top-hero.css -->
+<section class="tophero" id="top">
+  <div class="th-in">
+    <div class="th-fin">
+      <div class="eyebrow">起業・経営相談｜AI導入｜大阪 × バンコク</div>
+      <h1>起業・経営の<br class="th-sp">相談から、<br>AIの導入まで。</h1>
+      <p class="th-sub">現状の課題を洗い出し、<br class="th-sp">業務改善・効率化まで一緒に進めます。</p>
+      <p class="th-lead">提案で終わらない。仕組みをつくり、ともに育てる。</p>
+    </div>
+    <div class="cta"><a class="btn btn-p" href="#contact">無料で相談する</a><a class="btn btn-w" href="#services">事業内容を見る</a></div>
   </div>
-  <div class="wrap">
-    <div class="eyebrow">Cross-border Consulting｜Osaka × Bangkok</div>
-    <h1 data-split>提案で終わらない。</h1>
-    <div class="sub rv d2">仕組みをつくり、ともに育てる。</div>
-    <div class="tag-en rv d2">We don't stop at advice. We build the system and grow it with you.</div>
-    <p class="lead rv d3">大阪とバンコクを拠点に、中小企業の経営相談から、日本企業のタイ進出・現地運営、タイ発の製品・サービスの日本導入までを支援しています。AI導入・AI動画制作、事業承継・M&amp;A、サロン向け卸「BACKBAR」も展開しています。</p>
-    <p class="en rv d3">Consulting from Osaka and Bangkok: management consulting for small and mid-sized businesses, Thailand market entry and local operations for Japanese companies, and bringing Thai products and services to Japan. We also offer AI adoption and AI video production, SME succession and M&amp;A, and BACKBAR, a wholesale service for salons.</p>
-    <div class="cta rv d3"><a class="btn btn-p" href="#contact">無料で相談する<span class="en-in"> / Free consultation</span></a><a class="btn btn-w" href="#services">事業内容を見る<span class="en-in"> / Services</span></a></div>
-  </div>
-  <div class="scroll-cue">SCROLL</div>
 </section>
+<script src="assets/top-hero.js?v=20261229b"></script>
 
 <nav class="quick" aria-label="事業の入口"><div class="wrap">
   <a href="#svc-00"><small>00</small><span>経営相談</span></a>
@@ -73,8 +71,9 @@
 <section id="services"><div class="wrap">
   <div class="rv"><div class="eyebrow">Services</div>
   <h2 class="sec">事業内容</h2>
+  <p>大阪とバンコクを拠点に、中小企業の経営相談から、日本企業のタイ進出・現地運営、タイ発の製品・サービスの日本導入までを支援しています。AI導入・AI動画制作、事業承継・M&amp;A、サロン向け卸「BACKBAR」も展開しています。</p>
   <p>経営相談を入口に、4つの事業で実行まで支援します。</p>
-  <p class="en">Management consulting as the starting point, with four businesses to carry it through.</p></div>
+  <p class="en">Consulting from Osaka and Bangkok: management consulting for small and mid-sized businesses, Thailand market entry and local operations for Japanese companies, and bringing Thai products and services to Japan. We also offer AI adoption and AI video production, SME succession and M&amp;A, and BACKBAR, a wholesale service for salons. Management consulting is the starting point, with four businesses to carry it through.</p></div>
 
   <article class="feat rv" id="svc-00">
     <div class="feat-media"><video data-src="assets/video/svc-mgmt.mp4" poster="assets/img/svc-mgmt.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
