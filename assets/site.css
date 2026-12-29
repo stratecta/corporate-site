@@ -1,9 +1,9 @@
 /* STRATECTA corporate site — 改修案 v1 (2026/11/17) */
 /* 文字データ：Noto Sans JP（SIL Open Font License 1.1）を、このサイトで使う字だけに絞って自分のサイトから配る。
    文章に新しい字を足したら作り直す */
-@font-face{font-family:"Noto Sans JP";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/noto-sans-jp-400.woff2?v=20261229c") format("woff2")}
-@font-face{font-family:"Noto Sans JP";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/noto-sans-jp-700.woff2?v=20261229c") format("woff2")}
-@font-face{font-family:"Noto Sans JP";font-weight:900;font-style:normal;font-display:swap;src:url("fonts/noto-sans-jp-900.woff2?v=20261229c") format("woff2")}
+@font-face{font-family:"Noto Sans JP";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/noto-sans-jp-400.woff2?v=20261229d") format("woff2")}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/noto-sans-jp-700.woff2?v=20261229d") format("woff2")}
+@font-face{font-family:"Noto Sans JP";font-weight:900;font-style:normal;font-display:swap;src:url("fonts/noto-sans-jp-900.woff2?v=20261229d") format("woff2")}
 :root{
   --navy:#1F3864;--navy-d:#0E2244;--navy-l:#24508A;--green:#1F6B47;--green-l:#7FD3A8;
   --text:#333;--sub:#595959;--line:#E9EBEF;--bg2:#F5F6F8;
@@ -67,16 +67,6 @@ section{padding:84px 0}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .ai-note{position:absolute;right:16px;bottom:12px;z-index:2;font-size:10.5px;color:rgba(255,255,255,.6)}
 
-/* quick entries */
-.quick{background:#fff;border-bottom:1px solid var(--line)}
-.quick .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-.quick a{display:block;padding:22px 20px;border-right:1px solid var(--line);font-weight:700;color:var(--navy);font-size:16px;line-height:1.5;transition:background .25s}
-.quick a:first-child{border-left:1px solid var(--line)}
-.quick a:hover{background:var(--bg2)}
-.quick small{display:block;color:var(--green);font-size:14px;letter-spacing:.12em}
-.quick a span:after{content:" →";color:var(--green);opacity:0;transition:.25s}
-.quick a:hover span:after{opacity:1}
-
 /* services with video */
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:40px}
 .card{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;transition:transform .35s var(--ease),box-shadow .35s}
@@ -120,18 +110,6 @@ section{padding:84px 0}
 
 /* projects */
 .pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:40px}
-.pj{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;transition:box-shadow .3s}
-.pj:hover{box-shadow:0 14px 32px rgba(14,34,68,.1)}
-/* 活動の画像枠は事業内容の画像枠と同じ比率（PC 16:7） */
-.pj .img{aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);gap:14px;padding:16px}
-.pj .img img{max-height:160px;width:auto;object-fit:contain}
-.pj .img.photo{padding:0}
-.pj .img.photo img{max-height:none;width:100%;height:100%;object-fit:cover}
-.pj .body{padding:24px 26px}
-.pj .tag{font-size:14px;color:var(--green);font-weight:700}
-.pj h3{font-size:18px;margin:4px 0 8px}
-.pj p{color:var(--text)}
-.pj p.en{margin-top:8px;font-size:14px;color:var(--sub)}
 
 /* strengths */
 .strength{background:var(--bg2)}
@@ -240,12 +218,14 @@ table.fee tr:nth-child(even) td{background:var(--bg2)}
   .hero h1 .ch{opacity:1;transform:none}
 }
 
-@media (max-width:900px){
+@media (max-width:1020px){
   .nav{display:none;position:fixed;top:70px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 24px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.08)}
   .nav a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line)}
   .nav .btn{margin-top:16px;padding:14px}
   .menu-open .nav{display:flex}
   .burger{display:block}
+}
+@media (max-width:900px){
   .vid .wrap,.lp-hero .wrap{grid-template-columns:1fr;gap:40px}
   .doc{grid-template-columns:1fr;gap:20px}
   .toc{position:static;max-height:none}
@@ -261,10 +241,6 @@ table.fee tr:nth-child(even) td{background:var(--bg2)}
   .hero .wrap{padding-top:40px;padding-bottom:80px;align-self:flex-end}
   .hero h1{font-size:36px}.hero .sub{font-size:18px}
   .cta .btn{flex:1;padding:14px 10px}
-  .en-in{display:none}
-  .quick .wrap{grid-template-columns:1fr 1fr;padding:0}
-  .quick a{border-bottom:1px solid var(--line);padding:16px}
-  .quick a:first-child{border-left:0}
   .cards,.pgrid,.sgrid,.cgrid,.crow,.uses{grid-template-columns:1fr}
   .card .body{padding:22px}
   .phone{width:148px}
@@ -282,13 +258,9 @@ table.fee tr:nth-child(even) td{background:var(--bg2)}
 }
 
 /* --- mobile length reduction (v1.1) --- */
-.sp-more>summary{display:none}
 @media (max-width:600px){
   section{padding:48px 0}
-  .wrap p.en,.card .en,.pj .en,.sgrid .en,.cc .en,.use .en,.tag-en{display:none}
-  .hero .en,.vid .en,table.co td .en,.box .en,.contact .en,.lp-hero .en{display:none!important}
   /* services: bullets fold */
-  .sp-more>summary{display:inline-block;margin-top:6px}
   .sp-more:not([open])>*:not(summary){display:none}
   .card .media{aspect-ratio:16/8}
   .card .body{padding:18px 20px 20px}
@@ -296,7 +268,7 @@ table.fee tr:nth-child(even) td{background:var(--bg2)}
   /* projects: swipe */
   .pgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:28px -20px 0;padding:0 20px 10px;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch}
   .pj{flex:0 0 84%;scroll-snap-align:start}
-  .pj .img{aspect-ratio:16/8}.pj .img img{max-height:100px} /* スマホは事業内容（16:8）と同じ比率 */
+
   .pj .body{padding:16px 18px}
     .swipe-hint{display:block!important;font-size:14px;color:var(--sub);margin-top:6px}
   /* strengths */
@@ -324,7 +296,6 @@ table.fee tr:nth-child(even) td{background:var(--bg2)}
   .crow{gap:12px;margin-top:12px}
   .box{padding:18px;gap:12px}
   .box img{width:84px}
-  .quick a{padding:12px 14px}
 }
 .swipe-hint{display:none}
 
@@ -367,7 +338,6 @@ table.fee tr:nth-child(even) td{background:var(--bg2)}
 .feat .kicker{font-size:14px;color:var(--green);font-weight:700;letter-spacing:.08em}
 .feat h3{font-size:26px;margin:4px 0 10px}
 .feat ul{margin:12px 0 12px 18px}
-.quick .wrap{grid-template-columns:repeat(5,1fr)}
 .cgrid{grid-template-columns:repeat(4,1fr)}
 @media (max-width:900px){.cgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){
@@ -377,8 +347,6 @@ table.fee tr:nth-child(even) td{background:var(--bg2)}
   .feat-body{width:100%;padding:18px 20px 22px}
   .feat h3{font-size:20px}
   .feat .en{display:none}
-  .quick .wrap{grid-template-columns:1fr 1fr}
-  .quick a:first-child{grid-column:1/-1}
   .cgrid{grid-template-columns:1fr}
 }
 
@@ -564,28 +532,12 @@ table.fee tr:nth-child(even) td{background:var(--bg2)}
 /* --- projects: every card has the same frame; logos fill it properly --- */
 .pj{display:flex;flex-direction:column}
 .pj .body{flex:1}
-.pj .img{padding:0;gap:0;overflow:hidden;background:#fff}
-.pj .img:not(.photo):not(.duo) img{max-height:none;height:78%;width:auto}
+
 /* Geneus: 白地ロゴ＋JAPAN ｜ pet JAPAN */
-.pj .img.duo{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
-.pj .duo .half{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;height:100%;overflow:hidden}
-.pj .duo .white{background:#fff;gap:2%}
-.pj .duo .white img{height:66%;width:auto;max-height:none;object-fit:contain}
-.pj .duo .jp{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;font-weight:700;font-size:13px;letter-spacing:.28em;color:#111;line-height:1;padding-left:.28em}
-.pj .duo .fill img{width:100%;height:100%;max-height:none;object-fit:cover}
+
 /* Kaniva: 山の稜線の淡い背景に、ロゴを大きく */
-.pj .img.kaniva{background:
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 350' preserveAspectRatio='none'%3E%3Cpath d='M0 350V250l90-70 70 50 110-110 90 80 80-60 120 110 100-90 140 100v90z' fill='%231f4e8c' fill-opacity='.07'/%3E%3Cpath d='M0 350v-60l120-50 100 40 130-80 110 70 120-50 110 60 110-40v110z' fill='%23c8642a' fill-opacity='.09'/%3E%3C/svg%3E") bottom/100% 100% no-repeat,
-  radial-gradient(ellipse at 50% 45%,#fff 0 46%,rgba(255,255,255,0) 75%),
-  linear-gradient(180deg,#e9f1fb 0%,#fdf3e7 100%)}
-.pj .img.kaniva img{height:92%!important;mix-blend-mode:multiply}
+
 /* BACKBAR: 背面をロゴと同じ黒で全面に */
-.pj .img.backbar{background:#1B1B1B;border-bottom-color:#1B1B1B}
-.pj .img.backbar img{height:100%!important}
-@media (max-width:600px){
-  .pj .img:not(.photo):not(.duo) img{max-height:none}
-  .pj .duo .jp{font-size:10px}
-}
 
 /* --- contact: white base, large type --- */
 .contact-l{background:linear-gradient(180deg,#fff 0%,var(--bg2) 100%);color:var(--text);position:relative;overflow:hidden;border-top:1px solid var(--line)}
@@ -623,17 +575,14 @@ table.fee tr:nth-child(even) td{background:var(--bg2)}
   .contact-l .box{padding:20px}
   .contact-l .box .tel{font-size:28px}
 }
-.pj .duo .fill{position:relative}
-.pj .duo .fill img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover}
+
 .contact-l .cc .btn{font-size:14px;padding:14px 4px;white-space:nowrap}
 .contact-l .crow{grid-template-columns:2fr 3fr}
 @media (min-width:901px){.contact-l .cc h3{min-height:3em;display:flex;align-items:flex-end}}
 @media (max-width:600px){.contact-l .crow{grid-template-columns:1fr}.contact-l .cc .btn{font-size:16px}}
 .contact-l h2.sec{color:var(--navy)}
 /* v1.7b: JAPAN はペット版と同じピル型の色違い（黒字）／活動カードは動かさない／動画の読み込み前に紺色を出さない */
-.pj .duo .jp{display:inline-block;padding:.34em 1.9em .3em 2.18em;border-radius:999px;background:#f3f3f3;box-shadow:0 3px 7px rgba(0,0,0,.2);color:#111;font-size:11px;letter-spacing:.06em;font-weight:700;margin-top:3%}
-.pj .duo .white img{height:62%}
-@media (max-width:600px){.pj .duo .jp{font-size:8.5px}}
+
 .pj,.pj:hover{transition:none;transform:none;opacity:1;box-shadow:none}
 .media{background:var(--bg2) center/cover no-repeat}
 .feat-media,.hero-media{background:center/cover no-repeat}
@@ -690,18 +639,13 @@ table.fee tr:nth-child(even) td{background:var(--bg2)}
    ・JAPAN：右と同じ位置（枠の中央から、枠の幅の 31.22% 下）・同じ大きさ（枠の幅の 20%、縦横比 180:36）。
      文字は小さくなっても欠けないよう、枠と一緒に伸び縮みする SVG で描く（画面には出ないが、文字「JAPAN」は HTML に残している）
    位置の % はすべて「枠の幅」が基準になるよう、margin で指定している（margin の % は上下方向でも幅が基準） */
-.pj .duo .white{position:relative}
-.pj .duo .white img{position:absolute;left:50%;top:50%;width:59.4%;height:auto;margin:-.46% 0 0;transform:translate(-50%,-50%)}
-.pj .duo .jp{position:absolute;left:50%;top:50%;display:block;width:20%;aspect-ratio:180/36;margin:31.22% 0 0;padding:0;transform:translateX(-50%);
-  font-size:0;letter-spacing:0;line-height:0;color:transparent;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.2);
-  background:#f3f3f3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 36'%3E%3Ctext x='90' y='28.5' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='29' textLength='93' lengthAdjust='spacingAndGlyphs' fill='%23111'%3EJAPAN%3C/text%3E%3C/svg%3E") center/100% 100% no-repeat}
 
 /* ===== v1.11 読みやすさの直し ===== */
 /* 改行：日本語は文節（HTML の ）でだけ折り返す。長い語は枠に収まらないときだけ途中で折る。
     は文節で改行する機能がないブラウザ（iPhone の Safari など）でも効く */
 main{word-break:keep-all;overflow-wrap:break-word}
 main p,main li,main dd{text-wrap:pretty}
-main h1,main h2.sec,main h3,main summary,.quick span,.showcase figcaption{text-wrap:balance}
+main h1,main h2.sec,main h3,main summary,.showcase figcaption{text-wrap:balance}
 /* M&A手数料の表：狭い幅では1件ずつ縦に並べ、列名を各項目の前に出す */
 table.fee th,table.fee td{line-height:1.6}
 @media (min-width:761px){table.stack td:first-child,table.stack th{white-space:nowrap}table.stack th,table.stack td{padding-left:9px;padding-right:9px}}
@@ -752,7 +696,8 @@ table.kv tr:nth-child(even) td{background:none}
 .note-s{font-size:14px;color:var(--sub);margin-top:8px}
 #services p,.contact p{text-wrap:pretty}
 #ai-flow .cta{margin-top:22px;text-align:center;justify-content:center}
-@media (min-width:901px) and (max-width:1020px){.nav{gap:12px;white-space:nowrap}.nav .btn{padding-left:12px;padding-right:12px}}
+@media (min-width:1021px){.nav{white-space:nowrap}}
+@media (min-width:1021px) and (max-width:1180px){.nav{gap:15px}}
 /* 制作事例（index.html・video.html） */
 .work{display:grid;grid-template-columns:1.45fr 1fr;gap:44px;align-items:center;margin-top:36px}
 .work>*{min-width:0}
@@ -766,3 +711,50 @@ table.kv tr:nth-child(even) td{background:none}
 @media (max-width:600px){.work{margin-top:22px}.work h3{font-size:18px}.work-v{border-radius:8px}}
 #video .work{margin:64px 0 0}
 @media (max-width:600px){#video .work{margin-top:44px}}
+
+/* ---- v1.13：TOPの薄いロゴ・言語の切り替え・活動紹介・AIの3列 ---- */
+.sp-more{margin-top:10px}
+.sp-more>summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--navy);font-weight:700;font-size:15px;list-style:none}
+.sp-more>summary::-webkit-details-marker{display:none}
+.sp-more>summary:after{content:"";width:7px;height:7px;margin:-4px 0 0 10px;border:solid var(--green);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}
+.sp-more[open]>summary:after{transform:rotate(-135deg);margin-top:4px}
+.sp-more ul{margin-top:2px}
+.lang{display:flex;flex:none;margin-left:22px;border:1px solid #C9D0DB;border-radius:99px;overflow:hidden}
+.lang[hidden]{display:none}
+.lang button{min-width:44px;height:34px;padding:0 12px;border:0;background:#fff;color:var(--sub);font:inherit;font-size:14px;font-weight:700;line-height:1;cursor:pointer;white-space:nowrap}
+.lang button[aria-pressed=true]{background:var(--navy);color:#fff}
+.lang button:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+@media (min-width:1021px){.hd .nav{margin-left:auto}}
+@media (max-width:1020px){.lang{margin:0 8px 0 auto}.lang button{height:44px}}
+html.lang-wait body{visibility:hidden}
+html[lang=en] .eyebrow{display:none}
+html[lang=en] .tophero .eyebrow,html[lang=en] .page-hd .eyebrow{display:block}
+html[lang=en] main{overflow-wrap:break-word}
+html[lang=en] main :not(.item *){word-break:normal}
+.pgrid{gap:44px 32px}
+.pj{border:0;border-radius:0;overflow:visible;background:none}
+.pj .ph{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--bg2)}
+.pj .ph img{width:100%;height:100%;object-fit:cover}
+.pj .body{position:relative;padding:20px 2px 0}
+.pj .lg{position:absolute;right:18px;top:-62px;display:flex;gap:10px}
+.pj .lg img{width:92px;height:92px;border-radius:12px;border:3px solid #fff;background:#fff;box-shadow:0 8px 20px rgba(14,34,68,.18)}
+.pj .tag{font-size:14px;color:var(--green);font-weight:700}
+.pj .lg~.tag{padding-right:216px;min-height:1.7em}
+.pj h3{font-size:19px;line-height:1.55;margin:6px 0 6px}
+.pj p{color:var(--text)}
+.pj-note{margin-top:28px;font-size:14px;color:var(--sub)}
+.aicols{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:32px}
+.aicols li{padding:4px 28px;border-left:1px solid #D3D9E3}
+.aicols li:first-child{padding-left:0;border-left:0}
+.aicols .no{display:block;font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--green)}
+.aicols b{display:block;color:var(--navy);font-size:20px;line-height:1.5;margin:2px 0 6px}
+.ceo.has-more:not(.open) .p1{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:900px){.pj .lg img{width:76px;height:76px}.pj .lg{top:-52px;right:12px}.pj .lg~.tag{padding-right:178px}}
+@media (max-width:600px){
+  .pgrid{gap:16px}.pj .body{padding:16px 2px 0}.pj h3{font-size:18px}
+  .pj .lg{top:-86px;right:10px}.pj .lg~.tag{padding-right:0}
+  .aicols{grid-template-columns:1fr;margin-top:22px}
+  .aicols li,.aicols li:first-child{display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-left:0;border-top:1px solid #D3D9E3}
+  .aicols .no{grid-row:1/3;padding-top:5px}.aicols b{font-size:18px;margin:0 0 2px}
+}
+.sp-more>summary:before{content:none!important}

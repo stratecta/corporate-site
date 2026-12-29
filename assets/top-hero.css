@@ -13,11 +13,16 @@
 .tophero .btn-p{transition:transform .25s,background .25s,box-shadow .8s}
 .tophero.th-done .btn-p{box-shadow:0 0 0 6px rgba(31,107,71,.2)}
 .tophero.th-play .th-fin{opacity:0}
+/* 右側の薄い会社ロゴ。動きが終わると、ゆっくり現れる */
+.th-logo{position:absolute;right:0;top:calc(50% - 60px);width:min(430px,calc(50vw - 190px));height:auto;transform:translateY(-50%);opacity:.13;transition:opacity 1.6s ease .2s;pointer-events:none}
+.tophero.th-play .th-logo,.tophero.th-run .th-logo{opacity:0;transition:none}
+html[lang=en] .tophero h1{font-size:min(50px,4.4vw,7.4vh)}
 /* 動く部分（JSが作り、終わると消す） */
 .th-stage{position:absolute;inset:0;pointer-events:none;font-family:"Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif}
 .th-word{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;font-weight:700;line-height:1.12;opacity:0;will-change:transform,opacity}
 .th-word i{position:absolute;left:100%;top:0;margin-left:.02em;font-style:normal;opacity:0}
 .th-tag{position:absolute;right:0;border:2px solid #1F6B47;border-radius:99px;color:#1F6B47;font-weight:700;line-height:1;white-space:nowrap;opacity:0}
+.th-panel{position:absolute;border:1px solid #D3D9E3;border-radius:12px;background:#fff;opacity:0}
 /* スキップ（動いている間だけ出る） */
 .th-skip{position:absolute;right:0;bottom:54px;z-index:3;min-width:44px;min-height:44px;padding:0 12px;border:0;border-radius:4px;background:#fff;color:#595959;font:inherit;font-size:14px;line-height:1;cursor:pointer}
 .th-skip:after{content:"";display:inline-block;width:6px;height:6px;margin-left:7px;border:solid;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);vertical-align:1px}
@@ -28,6 +33,8 @@
 .th-vis text{font-weight:700}
 @media (max-width:900px){
   .th-in{width:calc(100% - 40px)}
+  .th-logo{top:auto;bottom:104px;transform:none;width:min(210px,50vw)}
+  html[lang=en] .tophero h1{font-size:clamp(24px,min(7.6vw,5.2vh),42px)}
   .th-fin{bottom:100px}
   .th-sp{display:inline}
   .tophero .eyebrow{letter-spacing:.04em}

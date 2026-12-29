@@ -1,5 +1,35 @@
 /* STRATECTA corporate site — 改修案 v1 */
 (function(){
+  // ---- 日本語と英語の切り替え（英語の文章は assets/en.js） ----
+  var EN = document.documentElement.lang === 'en';
+  if (window.applyEn) window.applyEn(document.body);
+  document.documentElement.classList.remove('lang-wait');
+  document.querySelectorAll('.lang').forEach(function(box){
+    box.hidden = false;
+    box.querySelectorAll('button').forEach(function(b){
+      var on = b.dataset.lang === (EN ? 'en' : 'ja');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.addEventListener('click', function(){
+        if (on) return;
+        // いま見ている欄を覚えて、切り替えたあとも同じ欄に戻す
+        var here = null, top = 0;
+        document.querySelectorAll('main [id]').forEach(function(e){ var r = e.getBoundingClientRect(); if (r.height && r.top <= 120 && r.bottom > 80) { here = e.id; top = r.top > 0 ? r.top : r.top / r.height; } });
+        try { localStorage.setItem('stratecta_lang', b.dataset.lang); sessionStorage.setItem('stratecta_at', window.scrollY > 40 && here ? here + '|' + top : ''); } catch (e) {}
+        var u = new URL(location.href); u.hash = '';
+        if (b.dataset.lang === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+        if (u.href === location.href) location.reload(); else location.replace(u.href);
+      });
+    });
+  });
+  try {
+    var at = sessionStorage.getItem('stratecta_at'); sessionStorage.removeItem('stratecta_at');
+    if (at) window.addEventListener('load', function(){
+      var p = at.split('|'), e = document.getElementById(p[0]);
+      if (!e) return;
+      var r = e.getBoundingClientRect(), o = +p[1]; // 欄の中ほどを見ていたときは、同じ割合の位置へ
+      window.scrollTo({top: r.top + window.scrollY - (o > 0 ? o : o * r.height), behavior: 'instant'});
+    });
+  } catch (e) {}
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var touch = window.matchMedia('(hover: none)').matches;
 
@@ -65,20 +95,18 @@
       var open = ceoMore.hidden;
       ceoMore.hidden = !open; ceo.classList.toggle('open', open);
       ceoBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      ceoBtn.textContent = open ? '閉じる / Close' : '続きを読む / Read more';
+      ceoBtn.textContent = open ? (EN ? 'Close' : '閉じる') : (EN ? 'Read more' : '続きを読む');
     });
   }
   // 現在の主な活動：横にスクロールする幅のときだけ、キーボードで選んで左右キーで動かせるようにする
   var pg = document.querySelector('.pgrid');
   if (pg) {
     var pgKey = function(){
-      if (pg.scrollWidth > pg.clientWidth + 1) { pg.tabIndex = 0; pg.setAttribute('role', 'region'); pg.setAttribute('aria-label', '現在の主な活動'); }
+      if (pg.scrollWidth > pg.clientWidth + 1) { pg.tabIndex = 0; pg.setAttribute('role', 'region'); pg.setAttribute('aria-label', EN ? 'Current projects' : '現在の主な活動'); }
       else { pg.removeAttribute('tabindex'); pg.removeAttribute('role'); pg.removeAttribute('aria-label'); }
     };
     pgKey(); window.addEventListener('resize', pgKey);
   }
-  // services: fold bullets on mobile
-  if (window.matchMedia('(max-width:600px)').matches) document.querySelectorAll('.sp-more').forEach(function(d){ d.open = false; });
 
   // hero headline: one character at a time (kept from the current site)
   var h1 = document.querySelector('.hero h1[data-split]');
@@ -166,6 +194,7 @@
 
   // ---- headings that type in when they come into view (CEO message) ----
   document.querySelectorAll('[data-split-view]').forEach(function(h){
+    if (EN) { h.classList.add('play'); return; } // 英語は語の途中で折れるため、1文字ずつにしない
     var t = h.textContent; h.setAttribute('aria-label', t); h.textContent = '';
     Array.from(t).forEach(function(c, i){ var s = document.createElement('span'); s.className = 'ch'; s.textContent = c; s.setAttribute('aria-hidden','true'); s.style.transitionDelay = (i * 0.055) + 's'; h.appendChild(s); });
     h.style.setProperty('--sweep', (Array.from(t).length * 0.055 + 0.2) + 's');
