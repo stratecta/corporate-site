@@ -1,11 +1,16 @@
 /* TOPの最初の画面（index.html の .tophero）。動きは top-hero.js。JSが動かないときも、見出しはこのまま読める */
-.tophero{position:relative;overflow:hidden;background:#fff;padding:0;height:calc(100vh - 71px);height:calc(100svh - 71px);min-height:480px}
-.th-in{position:relative;height:100%;width:min(1080px,calc(100% - 80px));margin:0 auto}
+.tophero{position:relative;overflow:hidden;background:#EFEDE8 url(img/top-room.jpg) 50% 100%/cover no-repeat;padding:0;height:calc(100vh - 71px);height:calc(100svh - 71px);min-height:480px}
+/* 背景の写真（AIで作った架空の部屋。当社の事務所とは書かない）に重ねる白。動きの間は濃くして文字を読みやすくし、見出しが出ると写真がはっきりする */
+.tophero:before{content:"";position:absolute;inset:0;background:#fff;opacity:.12;transition:opacity 1.2s ease}
+.tophero.th-play:before,.tophero.th-run:before{opacity:.74;transition:none}
+/* 文字の後ろの壁だけを、ふんわり明るくする（緑の小さい文字を読みやすく） */
+.tophero:after{content:"";position:absolute;left:50%;top:-6%;width:min(1180px,128%);height:88%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.78) 0,rgba(255,255,255,.74) 52%,rgba(255,255,255,0) 100%);pointer-events:none}
+.th-in{position:relative;z-index:1;height:100%;width:min(1080px,calc(100% - 80px));margin:0 auto}
 .th-fin{position:absolute;left:0;right:0;top:0;bottom:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .tophero .eyebrow{font-size:14px;line-height:1.6}
 .tophero h1{margin:16px 0 22px;font-size:min(56px,5vw,8.4vh);line-height:1.32;font-weight:700;letter-spacing:0;color:#1F3864}
 .th-sub{margin:0;font-size:20px;line-height:1.5;font-weight:700;color:#1F6B47}
-.th-lead{margin:14px 0 0;font-size:16px;color:#595959}
+.th-lead{margin:14px 0 0;font-size:16px;color:#333}
 .th-sp{display:none}
 .tophero .cta{position:absolute;left:0;right:0;bottom:52px;margin:0;z-index:2;justify-content:center}
 .tophero .btn-w{border-color:#1F3864;color:#1F3864}
@@ -24,7 +29,7 @@ html[lang=en] .tophero h1{font-size:min(50px,4.4vw,6.6vh)}
 .th-tag{position:absolute;right:0;border:2px solid #1F6B47;border-radius:99px;color:#1F6B47;font-weight:700;line-height:1;white-space:nowrap;opacity:0}
 .th-panel{position:absolute;border:1px solid #D3D9E3;border-radius:12px;background:#fff;opacity:0}
 /* スキップ（動いている間だけ出る） */
-.th-skip{position:absolute;right:0;bottom:54px;z-index:3;min-width:44px;min-height:44px;padding:0 12px;border:0;border-radius:4px;background:#fff;color:#595959;font:inherit;font-size:14px;line-height:1;cursor:pointer}
+.th-skip{position:absolute;right:0;bottom:54px;z-index:3;min-width:44px;min-height:44px;padding:0 12px;border:0;border-radius:4px;background:rgba(255,255,255,.8);color:#4A4A4A;font:inherit;font-size:14px;line-height:1;cursor:pointer}
 .th-skip:after{content:"";display:inline-block;width:6px;height:6px;margin-left:7px;border:solid;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);vertical-align:1px}
 .th-skip:hover{color:#1F3864;text-decoration:underline}
 .th-skip:focus-visible{outline:2px solid #1F6B47;outline-offset:0}
@@ -50,3 +55,6 @@ html[lang=en] .tophero h1{font-size:min(50px,4.4vw,6.6vh)}
 @media (min-width:901px) and (min-height:1100px){.tophero .cta{bottom:14vh}.th-fin{bottom:calc(14vh + 68px)}}
 .th-fin .eyebrow,.th-lead{text-wrap:balance}
 @media (max-width:480px){html[lang=en] .tophero .eyebrow{letter-spacing:0}}
+@media (max-width:900px) and (orientation:portrait){.tophero{background-image:url(img/top-room-sp.jpg)}}
+@media (max-width:900px) and (orientation:portrait){.tophero:after{left:0;top:0;width:100%;height:78%;transform:none;background:linear-gradient(rgba(255,255,255,.6) 0,rgba(255,255,255,.66) 80%,rgba(255,255,255,0) 100%)}}
+@media (max-height:480px){.tophero:before{opacity:.84}.tophero:after{display:none}}
