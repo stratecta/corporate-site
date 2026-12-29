@@ -1,22 +1,22 @@
 /* TOPの最初の画面（index.html の .tophero）。動きは top-hero.js。JSが動かないときも、見出しはこのまま読める */
 .tophero{position:relative;overflow:hidden;background:#fff;padding:0;height:calc(100vh - 71px);height:calc(100svh - 71px);min-height:480px}
 .th-in{position:relative;height:100%;width:min(1080px,calc(100% - 80px));margin:0 auto}
-.th-fin{position:absolute;left:0;right:0;top:0;bottom:120px;display:flex;flex-direction:column;justify-content:center}
+.th-fin{position:absolute;left:0;right:0;top:0;bottom:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .tophero .eyebrow{font-size:14px;line-height:1.6}
 .tophero h1{margin:16px 0 22px;font-size:min(56px,5vw,8.4vh);line-height:1.32;font-weight:700;letter-spacing:0;color:#1F3864}
 .th-sub{margin:0;font-size:20px;line-height:1.5;font-weight:700;color:#1F6B47}
 .th-lead{margin:14px 0 0;font-size:16px;color:#595959}
 .th-sp{display:none}
-.tophero .cta{position:absolute;left:0;right:0;bottom:52px;margin:0;z-index:2}
+.tophero .cta{position:absolute;left:0;right:0;bottom:52px;margin:0;z-index:2;justify-content:center}
 .tophero .btn-w{border-color:#1F3864;color:#1F3864}
 .tophero .btn-w:hover{background:rgba(31,56,100,.06)}
 .tophero .btn-p{transition:transform .25s,background .25s,box-shadow .8s}
 .tophero.th-done .btn-p{box-shadow:0 0 0 6px rgba(31,107,71,.2)}
 .tophero.th-play .th-fin{opacity:0}
-/* 右側の薄い会社ロゴ。動きが終わると、ゆっくり現れる */
-.th-logo{position:absolute;right:0;top:calc(50% - 60px);width:min(430px,calc(50vw - 190px));height:auto;transform:translateY(-50%);opacity:.13;transition:opacity 1.6s ease .2s;pointer-events:none}
+/* 見出しの上の会社ロゴ（既定の色）。動きが終わると、最後に現れる */
+.th-logo{width:min(230px,31vh);height:auto;margin:0 0 min(34px,4.4vh);transition:opacity .9s ease .1s}
 .tophero.th-play .th-logo,.tophero.th-run .th-logo{opacity:0;transition:none}
-html[lang=en] .tophero h1{font-size:min(50px,4.4vw,7.4vh)}
+html[lang=en] .tophero h1{font-size:min(50px,4.4vw,6.6vh)}
 /* 動く部分（JSが作り、終わると消す） */
 .th-stage{position:absolute;inset:0;pointer-events:none;font-family:"Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif}
 .th-word{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;font-weight:700;line-height:1.12;opacity:0;will-change:transform,opacity}
@@ -33,9 +33,9 @@ html[lang=en] .tophero h1{font-size:min(50px,4.4vw,7.4vh)}
 .th-vis text{font-weight:700}
 @media (max-width:900px){
   .th-in{width:calc(100% - 40px)}
-  .th-logo{top:auto;bottom:104px;transform:none;width:min(210px,50vw)}
+  .th-logo{width:180px;margin-bottom:28px}
   html[lang=en] .tophero h1{font-size:clamp(24px,min(7.6vw,5.2vh),42px)}
-  .th-fin{bottom:100px}
+  .th-fin{bottom:96px}
   .th-sp{display:inline}
   .tophero .eyebrow{letter-spacing:.04em}
   .tophero h1{margin:16px 0 20px;font-size:clamp(26px,min(8.2vw,5.6vh),44px)}
@@ -46,3 +46,7 @@ html[lang=en] .tophero h1{font-size:min(50px,4.4vw,7.4vh)}
 }
 @media (max-width:600px){.tophero{height:calc(100vh - 61px);height:calc(100svh - 61px)}}
 @media (max-width:360px){.tophero .eyebrow{letter-spacing:0}}
+@media (max-height:620px){.th-logo{width:130px;margin-bottom:16px}}
+@media (min-width:901px) and (min-height:1100px){.tophero .cta{bottom:14vh}.th-fin{bottom:calc(14vh + 68px)}}
+.th-fin .eyebrow,.th-lead{text-wrap:balance}
+@media (max-width:480px){html[lang=en] .tophero .eyebrow{letter-spacing:0}}

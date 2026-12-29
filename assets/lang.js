@@ -6,7 +6,7 @@
   var root = document.documentElement;
   root.lang = 'en'; root.classList.add('lang-wait');
   setTimeout(function () { root.classList.remove('lang-wait'); }, 3000); // 万一のときも画面を隠したままにしない
-  document.write('<script src="assets/en.js?v=20261229d"><\/script>');
+  document.write('<script src="assets/en.js?v=20261229e"><\/script>');
 
   function key(s) { return s.replace(/<wbr>/g, '').replace(/\s+/g, ' ').trim(); }
   function esc(s) { return s.replace(/&/g, '&amp;'); }

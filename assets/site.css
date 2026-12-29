@@ -1,9 +1,9 @@
 /* STRATECTA corporate site — 改修案 v1 (2026/11/17) */
 /* 文字データ：Noto Sans JP（SIL Open Font License 1.1）を、このサイトで使う字だけに絞って自分のサイトから配る。
    文章に新しい字を足したら作り直す */
-@font-face{font-family:"Noto Sans JP";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/noto-sans-jp-400.woff2?v=20261229d") format("woff2")}
-@font-face{font-family:"Noto Sans JP";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/noto-sans-jp-700.woff2?v=20261229d") format("woff2")}
-@font-face{font-family:"Noto Sans JP";font-weight:900;font-style:normal;font-display:swap;src:url("fonts/noto-sans-jp-900.woff2?v=20261229d") format("woff2")}
+@font-face{font-family:"Noto Sans JP";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/noto-sans-jp-400.woff2?v=20261229e") format("woff2")}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/noto-sans-jp-700.woff2?v=20261229e") format("woff2")}
+@font-face{font-family:"Noto Sans JP";font-weight:900;font-style:normal;font-display:swap;src:url("fonts/noto-sans-jp-900.woff2?v=20261229e") format("woff2")}
 :root{
   --navy:#1F3864;--navy-d:#0E2244;--navy-l:#24508A;--green:#1F6B47;--green-l:#7FD3A8;
   --text:#333;--sub:#595959;--line:#E9EBEF;--bg2:#F5F6F8;
