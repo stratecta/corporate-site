@@ -1,9 +1,9 @@
 /* STRATECTA corporate site — 改修案 v1 (2026/11/17) */
 /* 文字データ：Noto Sans JP（SIL Open Font License 1.1）を、このサイトで使う字だけに絞って自分のサイトから配る。
    文章に新しい字を足したら作り直す */
-@font-face{font-family:"Noto Sans JP";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/noto-sans-jp-400.woff2?v=20261229f") format("woff2")}
-@font-face{font-family:"Noto Sans JP";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/noto-sans-jp-700.woff2?v=20261229f") format("woff2")}
-@font-face{font-family:"Noto Sans JP";font-weight:900;font-style:normal;font-display:swap;src:url("fonts/noto-sans-jp-900.woff2?v=20261229f") format("woff2")}
+@font-face{font-family:"Noto Sans JP";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/noto-sans-jp-400.woff2?v=20261229g") format("woff2")}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/noto-sans-jp-700.woff2?v=20261229g") format("woff2")}
+@font-face{font-family:"Noto Sans JP";font-weight:900;font-style:normal;font-display:swap;src:url("fonts/noto-sans-jp-900.woff2?v=20261229g") format("woff2")}
 :root{
   --navy:#1F3864;--navy-d:#0E2244;--navy-l:#24508A;--green:#1F6B47;--green-l:#7FD3A8;
   --text:#333;--sub:#595959;--line:#E9EBEF;--bg2:#F5F6F8;
@@ -357,17 +357,16 @@ table.fee tr:nth-child(even) td{background:var(--bg2)}
 .dev video{position:absolute;background:#000}
 .dev figcaption{position:absolute;left:0;right:0;bottom:-28px;text-align:center;font-size:12px;color:var(--sub);white-space:nowrap}
 .btn-side{position:absolute;background:linear-gradient(90deg,#3a3d44,#5b5f67);border-radius:2px}
-/* foldable, unfolded (body ~132.6 x 153.5 mm) */
-.fold{width:var(--fw);aspect-ratio:132.6/153.5;border-radius:5.5%/4.8%;background:linear-gradient(135deg,#2c2f36,#1b1d22);
+/* iPhone Duo を開いた形・横向き（本体 164.6×117.8mm・画面 2670×1878。折り目は縦に入る） */
+.fold{width:var(--fw);aspect-ratio:164.6/117.8;border-radius:5.7%/8%;background:linear-gradient(135deg,#2c2f36,#1b1d22);
   box-shadow:0 30px 60px rgba(14,34,68,.28),inset 0 0 0 1.5px #61656d,inset 0 0 0 3.5px #15171b}
-.fold .scr{left:2.4%;right:2.4%;top:2.1%;bottom:2.1%;border-radius:3.6%/3.1%}
+.fold .scr{left:2.1%;right:2.1%;top:2.9%;bottom:2.9%;border-radius:4.2%/6%}
 .fold .bg{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;filter:blur(14px) brightness(.55) saturate(1.1)}
 .fold video{top:0;bottom:0;height:100%;aspect-ratio:9/16;left:50%;transform:translateX(-50%);box-shadow:0 0 30px rgba(0,0,0,.45)}
 .fold .crease{position:absolute;top:0;bottom:0;left:50%;width:10px;transform:translateX(-50%);pointer-events:none;
   background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.07) 40%,rgba(0,0,0,.18) 55%,rgba(255,255,255,0))}
 .fold .cam{position:absolute;top:2.4%;left:74%;width:2.4%;aspect-ratio:1;border-radius:50%;background:#0b0c0e;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
-.fold .b1{right:-2px;top:22%;width:3px;height:8%}
-.fold .b2{right:-2px;top:33%;width:3px;height:12%}
+.fold .btn-side{display:none}
 /* iPhone-style (body 71.6 x 147.6 mm, screen 19.5:9) — 9:16 video sits between black bars */
 .iphone{width:var(--iw);aspect-ratio:71.6/147.6;border-radius:16.5%/8%;margin-left:calc(var(--iw) * -.16);margin-bottom:-14px;z-index:2;
   background:linear-gradient(135deg,#4a4d54,#2b2d32 40%,#1d1f23);
@@ -427,7 +426,7 @@ table.fee tr:nth-child(even) td{background:var(--bg2)}
 .vid .wrap.vid-wrap{display:block}
 .vid-head{max-width:760px}
 .lp-hero .wrap{grid-template-columns:1fr;gap:40px}
-.showcase{display:flex;justify-content:center;align-items:flex-end;gap:44px;margin:48px 0 20px;padding-bottom:58px;--lw:470px;--fw:250px;--iw:150px}
+.showcase{display:flex;justify-content:center;align-items:flex-end;gap:44px;margin:48px 0 20px;padding-bottom:58px;--lw:430px;--fw:296px;--iw:142px}
 .showcase{min-width:0;max-width:100%} /* 動画制作ページの2列の中で、中身の幅に引っぱられて画面からはみ出さないようにする */
 .showcase .dev{flex:none}
 .showcase .iphone{margin:0}
@@ -444,9 +443,9 @@ table.fee tr:nth-child(even) td{background:var(--bg2)}
 .laptop .base{position:relative;height:14px;margin-top:-1px;border-radius:0 0 14px 14px/0 0 10px 10px;background:linear-gradient(180deg,#d9dce2,#a9adb5 70%,#8e9299);box-shadow:0 10px 24px rgba(14,34,68,.18)}
 .laptop .base i{position:absolute;top:0;left:50%;transform:translateX(-50%);width:16%;height:5px;border-radius:0 0 6px 6px;background:#b8bcc3}
 .showcase .dev video{transition:filter .4s}
-@media (max-width:1100px){.showcase{--lw:400px;--fw:220px;--iw:132px;gap:30px}}
+@media (max-width:1100px){.showcase{--lw:350px;--fw:240px;--iw:116px;gap:30px}}
 @media (max-width:900px){.showcase{flex-wrap:wrap;row-gap:80px}.showcase .laptop{flex-basis:100%;display:flex;flex-direction:column;align-items:center}.showcase .laptop .lid{width:min(88%,420px)}.showcase .laptop .base{width:min(100%,480px)}}
-@media (max-width:600px){.showcase{--fw:190px;--iw:112px;gap:22px;margin-top:28px}.showcase .laptop .lid{width:92%}.showcase .laptop .base{width:100%;height:10px}}
+@media (max-width:600px){.showcase{--fw:min(200px,48vw);--iw:min(100px,25vw);gap:22px;margin-top:28px}.showcase .laptop .lid{width:92%}.showcase .laptop .base{width:100%;height:10px}}
 
 /* flow: progress line fills, active step lights up, description changes */
 .vid-flow{margin-top:64px}
