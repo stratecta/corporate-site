@@ -6,7 +6,7 @@ window.EN_TEXT = {
   "無料で相談する": "Contact us free", "メインメニュー": "Main menu", "メニュー": "Menu", "株式会社STRATECTA（STRATECTA Inc.）": "STRATECTA Inc.",
   "中小M&amp;Aガイドライン遵守の宣言": "SME M&amp;A Guidelines declaration", "M&amp;A手数料": "M&amp;A fees", "プライバシーポリシー・外部送信について": "Privacy policy",
   "一部の画像・映像は生成AIで作成しています。": "Some images and videos on this site were created with generative AI.",
-  "株式会社STRATECTA（ストラテクタ）｜〒530-0001 大阪府大阪市北区梅田1-2-2 大阪駅前第2ビル12-12｜TEL 06-7777-6267<br>© 2026 STRATECTA Inc.": "STRATECTA Inc. | Osaka Ekimae Dai-2 Bldg. 12-12, 1-2-2 Umeda, Kita-ku, Osaka 530-0001, Japan | TEL +81-6-7777-6267<br>© 2026 STRATECTA Inc.",
+  "株式会社STRATECTA（ストラテクタ）｜〒530-0001 大阪府大阪市北区梅田1-2-2 大阪駅前第2ビル12-12｜TEL 06-7777-6267<br>© 2027 STRATECTA Inc.": "STRATECTA Inc. | Osaka Ekimae Dai-2 Bldg. 12-12, 1-2-2 Umeda, Kita-ku, Osaka 530-0001, Japan | TEL +81-6-7777-6267<br>© 2027 STRATECTA Inc.",
   "メールで相談する": "Email us", "お問い合わせ": "Contact", "詳しく見る": "Details", "よくあるご質問": "FAQ", "トップ": "Home", "トップページへ戻る →": "Back to top page →", "目次": "Contents",
   "電話 06-7777-6267": "Call +81-6-7777-6267",
 
