@@ -219,7 +219,8 @@
   // 携帯の幅では、小さく書き出した動画（data-src-sp）があればそちらを使う
   var narrow = window.matchMedia('(max-width:600px)').matches;
   function load(v){ if(!v.src){ v.src = (narrow && v.dataset.srcSp) || v.dataset.src; v.load(); } }
-  if (reduce) { return; } // keep posters only
+  // 動きを減らす設定の人には自動で動かさず、中身のある動画だけ再生ボタンを出す
+  if (reduce) { document.querySelectorAll('video[data-still-controls]').forEach(function(v){ v.controls = true; v.src = (narrow && v.dataset.srcSp) || v.dataset.src; }); return; } // keep posters only
   if ('IntersectionObserver' in window) {
     var vio = new IntersectionObserver(function(es){
       es.forEach(function(e){

@@ -757,3 +757,5 @@ html[lang=en] main :not(.item *){word-break:normal}
   .aicols .no{grid-row:1/3;padding-top:5px}.aicols b{font-size:18px;margin:0 0 2px}
 }
 .sp-more>summary:before{content:none!important}
+/* このサイトの制作の流れへのボタン：自社の見本動画のすぐ下、中央に置く（制作事例の下だと事例の続きに見えるため） */
+.flow-mid{justify-content:center;margin-top:28px}

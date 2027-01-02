@@ -1,4 +1,4 @@
-/* TOPの最初の画面の動き（約8秒、1回だけ）。悩みが浮かぶ → 同じ大きさの3つの枠で、3つの例が同時に片づく → 見出しが1文字ずつ出て止まる
+/* TOPの最初の画面の動き（約11秒、1回だけ）。悩みが浮かぶ → 3つに順番に丸がつく → 同じ大きさの3つの枠に移り、ばらばらの中身を見せてから整う → 見出しが1文字ずつ出て止まる
    見出しと説明はHTMLに文字で入っている。動きを減らす設定の人、低い画面、エラー時は、見出しをそのまま見せる */
 (function () {
   'use strict';
@@ -38,7 +38,7 @@
     JOBS = [['Scheduling', 1], ['Sales talks', 0], ['Minutes', 1], ['Decisions', 0], ['Reports', 1]];
     MONTHS = ['Aug', 'Sep', 'Oct', 'Nov', 'Dec']; UI = ['People', 'AI', 'Skip', 'Skip the animation and show the headline'];
   }
-  var C0 = 1.75, END = 5.35, HT = EN ? .026 : .055, ST = EN ? .011 : .02;                 // 時間（秒）：枠に分かれ始める、枠が消える、見出しと説明の1文字
+  var C0 = 2.7, END = 8.6, HT = EN ? .026 : .055, ST = EN ? .011 : .02;                 // 時間（秒）：丸がつき始める、枠が消える、見出しと説明の1文字
 
   function clamp(x) { return Math.min(1, Math.max(0, x)); }
   function part(t, a, d) { return clamp((t - a) / d); }
@@ -98,7 +98,7 @@
   function build() {
     var sp = window.innerWidth <= 900, w = box.clientWidth, H = box.clientHeight;
     var kx = sp ? w / 350 : w / 1080, k = sp ? Math.min(kx, H / 560) : Math.min(1, kx, H / 700), area = H - (sp ? 100 : 120);
-    var Q = (sp ? WORDS_SP : WORDS_PC).map(function (q) { return [q[0], q[1] * kx, q[2], q[3] * k, q[4], q[5] * .5]; });
+    var Q = (sp ? WORDS_SP : WORDS_PC).map(function (q) { return [q[0], q[1] * kx, q[2], q[3] * k, q[4], q[5] * .7]; });
     // 3つの枠：PCは横に3列、スマホは縦に3段。どれも同じ大きさ
     var gap = (sp ? 12 : 26) * k, y0 = sp ? 14 * k : Math.max(20, H * .07), ah = H - y0 - (sp ? 132 : 128), pad = (sp ? 16 : 30) * k;
     var pw = sp ? w : (w - gap * 2) / 3, ph = sp ? (ah - gap * 2) / 3 : Math.min(ah, 440 * k + 40);
@@ -177,47 +177,48 @@
     op(eyebrow, 0); op(lead, 0); sec.classList.remove('th-play');
 
     function draw(t) {
-      var x = t - C0, gone = 1 - inout(part(t, END - .3, .3)), body = out(part(x, .55, .4)) * gone;
+      var x = t - C0, gone = 1 - inout(part(t, END - .45, .45)), body = inout(part(x, 1.9, .5)) * gone;
+      var y = 1.05 + (x - 2.8) / 1.3; // 枠の中身の時刻。ばらばらのまま少し見せてから、ゆっくり整える
       function drift(i) { return 3 * (1 - Math.exp(-Math.max(0, t - Q[i][5]) / 1.6)) * (2 + i % 3); }
       words.forEach(function (e, i) {
         var q = Q[i], z = q[3], a = inout(part(t, q[5], .6)), c = CASES.indexOf(i), o = a, px = q[1], py = area * q[2] - z * .56 + (1 - a) * 18 - drift(i), s = mix(.95, 1, a), blur = (1 - a) * 7, col = rgb(q[4], q[4], 0);
-        if (c < 0) o *= 1 - inout(part(x, .1, .4));
+        if (c < 0) o *= 1 - inout(part(x, .75, .6));
         else {
-          var m = inout(part(x, .35, .45)), ok = inout(part(x, 2.45, .25));
-          o = mix(o, 1, inout(part(x, -.1, .3))) * gone; px = mix(px, P[c].x + tx, m); py = mix(py, P[c].y + ty, m); s = mix(s, ts / z, m); col = rgb(q[4], NAVY, part(x, 0, .4));
+          var m = inout(part(x, 1.25, .85)), ok = inout(part(x, 4.95, .3));
+          o = mix(o, 1, inout(part(x, 0, .3))) * gone; px = mix(px, P[c].x + tx, m); py = mix(py, P[c].y + ty, m); s = mix(s, ts / z, m); col = rgb(q[4], NAVY, part(x, c * .25, .4));
           op(e.lastChild, ok);
         }
         e.style.color = col; e.style.filter = blur > .05 ? 'blur(' + blur.toFixed(2) + 'px)' : 'none'; op(e, o);
         mv(e, 'translate(' + px + 'px,' + py + 'px) scale(' + s + ')');
       });
       CASES.forEach(function (i, c) {
-        var q = inout(part(x, -.15, .4));
-        ring[c].setAttribute('stroke-dashoffset', 100 * (1 - q)); op(ring[c], q > .001 ? 1 - inout(part(x, .35, .2)) : 0); mv(ring[c], 'translate(0px,' + -drift(i) + 'px)');
-        op(panels[c], out(part(x, .4, .4)) * gone); op(tags[c], body); op(cases[c], body);
+        var q = inout(part(x, c * .25, .5));
+        ring[c].setAttribute('stroke-dashoffset', 100 * (1 - q)); op(ring[c], q > .001 ? 1 - inout(part(x, 1.2, .3)) : 0); mv(ring[c], 'translate(0px,' + -drift(i) + 'px)');
+        op(panels[c], inout(part(x, 1.45, .6)) * gone); op(tags[c], body); op(cases[c], body);
       });
       todo.forEach(function (e, i) {
-        var m = inout(part(x, 1.05 + i * .1, .6)), q = goal(i);
+        var m = inout(part(y, 1.05 + i * .1, .6)), q = goal(i);
         mv(e, 'translate(' + mix(vw * Z[i][0], q[0], m) + 'px,' + mix(vh * Z[i][1], q[1], m) + 'px) rotate(' + (i % 2 ? -7 : 6) * (1 - m) + 'deg)');
       });
-      num.forEach(function (e, i) { op(e, out(part(x, 1.6 + i * .12, .3))); });
-      if (rail) op(rail, out(part(x, 1.7, .4)));
+      num.forEach(function (e, i) { op(e, out(part(y, 1.6 + i * .12, .3))); });
+      if (rail) op(rail, out(part(y, 1.7, .4)));
       var n = 0;
       job.forEach(function (e, i) {
-        var a = J[i][1], v = inout(part(x, 1.05 + (a ? n++ : i) * .2, .5));
+        var a = J[i][1], v = inout(part(y, 1.05 + (a ? n++ : i) * .2, .5));
         mv(e, 'translate(' + (a ? c2 * v : 0) + 'px,' + mix(ly + rh * (i + .5), JY[i], v) + 'px)');
         op(e.firstChild, part(v, .45, .55)); e.lastChild.setAttribute('fill', rgb(NAVY, a ? GREEN : NAVY, v));
       });
-      var grow = VALUES.map(function (v, i) { return bars[i] * inout(part(x, 1.65 + i * .06, .65)); });
+      var grow = VALUES.map(function (v, i) { return bars[i] * inout(part(y, 1.65 + i * .06, .65)); });
       digit.forEach(function (e, j) {
-        var d = dig[j], v = inout(part(x, 1 + d.i * .04 + d.q * .03, .55));
+        var d = dig[j], v = inout(part(y, 1 + d.i * .04 + d.q * .03, .55));
         mv(e, 'translate(' + mix(d.x, step * (d.i + .5) + (d.q - 1) * df * .6, v) + 'px,' + mix(d.y, base - df * .62 - lift[d.i] - grow[d.i], v) + 'px) rotate(' + d.r * (1 - v) + 'deg) scale(' + mix(d.s, 1, v) + ')');
         e.setAttribute('fill', rgb(GRAY, d.i === 4 ? GREEN : SLATE, v));
       });
       bar.forEach(function (e, i) { e.setAttribute('y', base - grow[i]); e.setAttribute('height', grow[i]); });
-      var run = inout(part(x, 2.1, .6));
+      var run = inout(part(y, 2.1, .6));
       trend.setAttribute('stroke-dashoffset', 100 * (1 - run)); op(trend, run > .001 ? 1 : 0);
-      dot.forEach(function (e, i) { op(e, out(part(x, 2.1 + i * .13, .15))); });
-      month.forEach(function (e, i) { op(e, out(part(x, 1.4 + i * .04, .3))); });
+      dot.forEach(function (e, i) { op(e, out(part(y, 2.1 + i * .13, .15))); });
+      month.forEach(function (e, i) { op(e, out(part(y, 1.4 + i * .04, .3))); });
       op(eyebrow, out(part(t, END + .05, .3)));
       chH.forEach(function (e, i) { op(e, part(t, tH + i * HT, .1)); });
       chS.forEach(function (e, i) { op(e, part(t, tS + i * ST, .08)); });
