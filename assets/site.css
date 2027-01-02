@@ -759,3 +759,5 @@ html[lang=en] main :not(.item *){word-break:normal}
 .sp-more>summary:before{content:none!important}
 /* このサイトの制作の流れへのボタン：自社の見本動画のすぐ下、中央に置く（制作事例の下だと事例の続きに見えるため） */
 .flow-mid{justify-content:center;margin-top:28px}
+/* 支援事例のカードから、先方の公式ページへのリンク */
+.pj-ln{margin-top:10px}

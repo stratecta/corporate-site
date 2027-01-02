@@ -45,7 +45,7 @@ window.EN_TEXT = {
   "美容部門「BACKBAR」": "BACKBAR, our beauty division",
   "サロン・美容ディーラー向けの、会員制の美容商材卸です。大阪を拠点に始めたところです。": "A members-only wholesale service for salons and beauty dealers. We have just started, based in Osaka.",
   "テラヘルツ加工ヘアケア製品・幹細胞培養上清液の取扱い": "Terahertz-processed hair care products and stem cell culture supernatant", "業務用理美容道具の取扱い": "Professional hair and beauty tools",
-  "商品カタログを見る →": "Product catalogue (Japanese) →",
+  "Instagram（Geneus Pet） →": "Instagram (Geneus Pet) →", "日本公式ストアを見る →": "Official store in Japan (Japanese) →", "商品カタログを見る →": "Product catalogue (Japanese) →",
   "AIによる業務の自動化と管理": "Automating and managing work with AI",
   "業務の流れにAIを組み込み、大事なところは人が決める。その仕組みづくりを支援します。": "AI works within the flow, and people make the key decisions. We help you build it.",
   "相談・計画": "Plan", "業務を棚卸しして、AIに任せる仕事を決めます。": "We review your work and decide what to hand to AI.",
